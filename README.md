@@ -47,8 +47,10 @@ La aplicación Vue usa la ruta relativa `/api` tanto en local como en producció
 
 ## Cómo testear
 
-Usá Node.js 22. Instalá las dependencias de desarrollo desde la raíz del repo
-antes de correr los tests:
+Usá Node.js 22. Si administrás Node con nvm, ejecutá `nvm use` desde la raíz
+del repo para activar la versión indicada en `.nvmrc`. Si `node` apunta a otra
+versión, los scripts de test intentan usar `node-22` desde el `PATH`. Instalá las
+dependencias de desarrollo antes de correr los tests.
 
 ```bash
 npm ci --include=dev
@@ -61,6 +63,8 @@ npm run test:coverage      # cobertura del backend en coverage/
 ```
 
 Las suites por defecto usan datos de prueba y corren sin `.env.local` ni Postgres.
+`npm test` devuelve `78` y muestra `[ENTORNO]` si falla el chequeo de Node o de
+los ejecutables de Jest y Vitest. Devuelve `1` si falla una suite y `0` si pasan ambas.
 Jest prepara el entorno antes de importar la aplicación y reinicia los mocks
 entre casos. Los reportes del backend incluyen todo `backend/src` y verifican
 un mínimo inicial del 40 % de líneas en el servicio de autoevaluaciones.
