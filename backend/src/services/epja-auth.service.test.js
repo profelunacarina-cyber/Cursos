@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import { jest } from '@jest/globals';
-
-process.env.JWT_SECRET = 'secreto-de-prueba';
+import config from '../config/index.js';
 
 const epjaEstudiantesRepo = {
   obtenerPorDni: jest.fn(),
@@ -41,7 +40,7 @@ const { epjaAuthService } = await import('./epja-auth.service.js');
 
 function hashSecreto(valor) {
   return crypto
-    .createHmac('sha256', process.env.JWT_SECRET)
+    .createHmac('sha256', config.jwtSecret)
     .update(String(valor))
     .digest('hex');
 }

@@ -185,7 +185,13 @@ rutas.get('/epja/alumno/materias', requiereEstudiante, epjaAlumnoController.misM
 rutas.get('/epja/alumno/materias/:codigo', requiereEstudiante, epjaAlumnoController.materia);
 rutas.get('/epja/alumno/modulos/:id', requiereEstudiante, epjaAlumnoController.modulo);
 rutas.post('/epja/alumno/modulos/:id/completar', requiereEstudiante, epjaAlumnoController.completar);
-rutas.post('/epja/alumno/modulos/:id/autoevaluacion', requiereEstudiante, limitar({ ventanaMs: 15 * 60_000, maximo: 30 }), epjaAlumnoController.responderAutoevaluacion);
+rutas.post(
+  '/epja/alumno/modulos/:id/autoevaluacion',
+  requiereEstudiante,
+  limitar({ ventanaMs: 15 * 60_000, maximo: 30 }),
+  validarCuerpo({ respuestas: { requerido: true, tipo: 'lista' } }),
+  epjaAlumnoController.responderAutoevaluacion
+);
 rutas.get('/epja/alumno/modulos/:id/certificado', requiereEstudiante, epjaAlumnoController.certificado);
 
 // EPJA · administración

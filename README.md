@@ -45,6 +45,48 @@ npm run dev                                    # http://localhost:3000/api
 
 La aplicación Vue usa la ruta relativa `/api` tanto en local como en producción.
 
+## Cómo testear
+
+Usá Node.js 22. Instalá las dependencias de desarrollo desde la raíz del repo
+antes de correr los tests:
+
+```bash
+npm ci --include=dev
+npm test                   # ejecuta las dos suites y falla si falla cualquiera
+npm run test:backend
+npm run test:frontend
+npm run test:watch:backend
+npm run test:watch:frontend
+npm run test:coverage      # cobertura del backend en coverage/
+```
+
+Las suites por defecto usan datos de prueba y corren sin `.env.local` ni Postgres.
+Jest prepara el entorno antes de importar la aplicación y reinicia los mocks
+entre casos. Los reportes del backend incluyen todo `backend/src` y verifican
+un mínimo inicial del 40 % de líneas en el servicio de autoevaluaciones.
+
+1. **Rojo.** Escribí un caso que especifique el comportamiento esperado. Corré
+   el archivo y comprobá que falla por el motivo previsto.
+2. **Verde.** Hacé el menor cambio que haga pasar el caso. Corré la suite de la capa.
+3. **Refactor.** Simplificá el código con los tests en verde y corré `npm test`
+   antes de subir el test junto con su cambio.
+
+| Capa | Dónde y cómo |
+| --- | --- |
+| Servicios | `*.service.test.js` junto al servicio. En Jest ESM, registrá los mocks de repos antes del `await import` del servicio. Reutilizá las fábricas de `backend/test`. |
+| Middlewares | `backend/src/middlewares/*.test.js`. Pasá un `req` mínimo y verificá qué recibe `next`. |
+| Rutas y controllers | `backend/src/routes/*.test.js`. Probá la app Express por HTTP con `backend/test/http.js`, simulando los servicios y el acceso a datos de autenticación. |
+| SQL | `*.repo.int.test.js`. Usá PostgreSQL de prueba real para transacciones y restricciones. |
+| Vue | `frontend/src/**/*.test.js`. Usá Vitest y Vue Test Utils, simulando la API. |
+
+La integración SQL se ejecuta aparte. La cuenta de la base de prueba necesita
+permiso para crear esquemas. La suite crea un esquema temporal, aplica las
+migraciones que usa y lo elimina al terminar.
+
+```bash
+TEST_DATABASE_URL=postgres://usuario:clave@127.0.0.1/cursos_test npm run test:int
+```
+
 ## Verificar antes de pushear
 
 ```bash

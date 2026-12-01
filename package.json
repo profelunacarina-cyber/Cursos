@@ -31,9 +31,15 @@
     "smoke:prod": "node --env-file=.env.production backend/scripts/smoke.js",
     "ci:sintaxis": "node -e \"const{execSync}=require('child_process');const fs=require('fs');function w(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?(e.name==='node_modules'?[]:w(d+'/'+e.name)):(e.name.endsWith('.js')?[d+'/'+e.name]:[]))}for(const f of ['backend/server.js',...w('backend/src'),...w('backend/scripts'),...w('api')]){execSync('node --check '+f)}console.log('OK sintaxis')\"",
     "ci:boot": "node --env-file-if-exists=.env.local backend/scripts/ci-boot.js",
+    "pretest:backend": "node backend/scripts/check-test-dependency.js jest",
     "test:backend": "NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.js",
+    "pretest:frontend": "node backend/scripts/check-test-dependency.js vitest",
     "test:frontend": "vitest run --config frontend/vite.config.js",
-    "test": "npm run test:backend && npm run test:frontend"
+    "test": "npm run test:backend; backend_status=$?; npm run test:frontend && exit $backend_status",
+    "test:watch:backend": "npm run test:backend -- --watch",
+    "test:watch:frontend": "vitest watch --config frontend/vite.config.js",
+    "test:coverage": "npm run test:backend -- --coverage",
+    "test:int": "NODE_OPTIONS=--experimental-vm-modules jest --config jest.integration.config.js --runInBand"
   },
   "dependencies": {
     "@primeicons/vue": "^8.0.0",
@@ -51,6 +57,7 @@
     "xss": "^1.0.15"
   },
   "devDependencies": {
+    "@jest/globals": "^30.4.1",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/test-utils": "^2.4.11",
     "jest": "^30.4.2",

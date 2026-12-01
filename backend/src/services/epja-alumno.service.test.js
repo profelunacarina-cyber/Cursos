@@ -49,3 +49,19 @@ describe('epjaAlumnoService y privacidad de la autoevaluación', () => {
     expect(epjaProgresoRepo.marcarCompleto).not.toHaveBeenCalled();
   });
 });
+
+describe('epjaAlumnoService y progreso del módulo', () => {
+  test('marca como completo un módulo sin autoevaluación activa', async () => {
+    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValue({ autoevaluacion: { activa: false } });
+
+    await expect(epjaAlumnoService.completar(3, 7)).resolves.toEqual({ ok: true });
+    expect(epjaProgresoRepo.marcarCompleto).toHaveBeenCalledWith(3, 7);
+  });
+
+  test('devuelve 404 sin guardar progreso cuando no hay acceso al módulo', async () => {
+    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValue(null);
+
+    await expect(epjaAlumnoService.completar(3, 7)).rejects.toMatchObject({ estado: 404 });
+    expect(epjaProgresoRepo.marcarCompleto).not.toHaveBeenCalled();
+  });
+});
