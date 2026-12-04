@@ -4,3 +4,6 @@ node_modules/
 !.env.example
 !.env.*.example
 .vercel
+.unslop-anything
+REVISION-UX.md
+coverage/

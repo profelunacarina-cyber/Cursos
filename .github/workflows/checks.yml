@@ -18,7 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --include=dev
       - name: Chequear sintaxis de todos los módulos
         run: npm run ci:sintaxis
       - name: Tests backend
@@ -39,7 +39,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --include=dev
       - name: Tests frontend
         run: npm run test:frontend
       - name: Construir sitio

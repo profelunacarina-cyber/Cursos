@@ -8,6 +8,7 @@ import LoginEpja from './components/LoginEpja.vue';
 import AulaEpja from './components/AulaEpja.vue';
 import PerfilEpja from './components/PerfilEpja.vue';
 import CertificadoEpja from './components/CertificadoEpja.vue';
+import DiarioFinanzas from './components/DiarioFinanzas.vue';
 import { ArrowRight, Instagram, Linkedin, MapMarker, Whatsapp } from '@primeicons/vue';
 
 function sesionAdminLocalActiva() {
@@ -57,6 +58,8 @@ const esLogin = computed(() => vista.value === '#login');
 const esAula = computed(() => vista.value === '#aula');
 const esPerfil = computed(() => vista.value === '#perfil');
 const esCertificadoEpja = computed(() => vista.value.startsWith('#certificado-epja?'));
+const esFinanzas = computed(() => vista.value === '#finanzas' || vista.value.startsWith('#finanzas/'));
+const libroFinanzas = computed(() => esFinanzas.value ? vista.value.slice('#finanzas/'.length) : '');
 const esSobreMi = computed(() => vista.value === '#sobre-mi' || vista.value === '#resena-academica');
 
 async function cargarVitrina() {
@@ -104,6 +107,7 @@ onUnmounted(() => {
   <main v-else-if="esCertificadoEpja"><CertificadoEpja /></main>
   <main v-else-if="esAdminEpja"><AdminEpja /></main>
   <main v-else-if="esAdmin"><AdminCourses /></main>
+  <main v-else-if="esFinanzas"><DiarioFinanzas :libro="libroFinanzas" /></main>
   <main v-else-if="esSobreMi" class="profile-page">
     <section id="sobre-mi" class="about about-detail">
       <img :src="'/assets/laurel-garland.svg'" alt="" class="laurel" aria-hidden="true">
@@ -222,5 +226,5 @@ onUnmounted(() => {
 .sociales a { display:grid; place-items:center; width:40px; height:40px; color:var(--crema); }
 .sociales svg { width:25px; height:25px; stroke:none; }
 .sociales a:hover { color:var(--ocre); }
-.home-session-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.home-session-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 </style>

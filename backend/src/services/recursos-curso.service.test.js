@@ -1,12 +1,7 @@
-import { jest } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
+import { crearRepoMock } from '../../test/mocks/repos.js';
 
-const recursosCursoRepo = {
-  listarActivos: jest.fn(),
-  listarTodos: jest.fn(),
-  crear: jest.fn(),
-  actualizar: jest.fn(),
-  eliminar: jest.fn()
-};
+const recursosCursoRepo = crearRepoMock(['listarActivos', 'listarTodos', 'crear', 'actualizar', 'eliminar']);
 
 jest.unstable_mockModule('../repositories/recursos-curso.repo.js', () => ({
   recursosCursoRepo
@@ -15,12 +10,8 @@ jest.unstable_mockModule('../repositories/recursos-curso.repo.js', () => ({
 const { recursosCursoService } = await import('./recursos-curso.service.js');
 
 describe('recursosCursoService.listarPublicos', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
   test('oculta HTML legacy y respuestas correctas en evaluaciones públicas', async () => {
-    recursosCursoRepo.listarActivos.mockResolvedValue([{
+    recursosCursoRepo.listarActivos.mockResolvedValueOnce([{
       id: 1,
       cursoId: 2,
       tipo: 'evaluacion',
@@ -70,7 +61,7 @@ describe('recursosCursoService.listarPublicos', () => {
         }]
       }
     }];
-    recursosCursoRepo.listarTodos.mockResolvedValue(recursos);
+    recursosCursoRepo.listarTodos.mockResolvedValueOnce(recursos);
 
     await expect(recursosCursoService.listarTodos(2)).resolves.toBe(recursos);
   });

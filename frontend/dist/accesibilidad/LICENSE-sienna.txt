@@ -1,0 +1,13 @@
+# Sienna Accessibility — Proprietary License
+
+Copyright (c) 2026 Benny Luk. All Rights Reserved.
+
+## ⛔ Proprietary Notice
+This software and its source code are licensed as **Proprietary**. You are NOT permitted to copy, modify, distribute, or use this software for any commercial purpose without a valid license purchased through Sienna Accessibility.
+
+## 🤝 Terms of Use
+1.  **Grant of License**: A single valid license key (app-id) grant is required for each production domain where this widget is hosted.
+2.  **Restrictions**: You may not reverse-engineer, decompile, or attempt to extract the source code of this widget from its compiled form.
+3.  **Liability**: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. UNDER NO CIRCUMSTANCES SHALL THE AUTHOR BE LIABLE FOR ANY LEGAL CLAIMS BROUGHT AGAINST YOUR WEBSITE IN RELATION TO ACCESSIBILITY COMPLIANCE.
+
+For inquiries or to purchase a commercial license, please visit **sienna.app** or contact our legal team directly.
