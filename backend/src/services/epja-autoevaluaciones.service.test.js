@@ -1,9 +1,13 @@
-import { jest } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
 import { moduloEvaluable, respuestas } from '../../test/fixtures/epja.js';
 import { crearRepoMock } from '../../test/mocks/repos.js';
 
-const epjaModulosRepo = crearRepoMock(['obtenerParaEstudiante']);
-const epjaAutoevaluacionesRepo = crearRepoMock(['registrarIntento']);
+const epjaModulosRepo = crearRepoMock(['obtenerParaEstudiante'], {
+  obtenerParaEstudiante: async () => moduloEvaluable()
+});
+const epjaAutoevaluacionesRepo = crearRepoMock(['registrarIntento'], {
+  registrarIntento: async () => ({ id: 23, creadoEn: new Date(), certificado: null })
+});
 
 jest.unstable_mockModule('../repositories/epja-modulos.repo.js', () => ({ epjaModulosRepo }));
 jest.unstable_mockModule('../repositories/epja-autoevaluaciones.repo.js', () => ({ epjaAutoevaluacionesRepo }));
@@ -11,11 +15,6 @@ jest.unstable_mockModule('../repositories/epja-autoevaluaciones.repo.js', () => 
 const { epjaAutoevaluacionesService } = await import('./epja-autoevaluaciones.service.js');
 
 describe('epjaAutoevaluacionesService', () => {
-  beforeEach(() => {
-    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValue(moduloEvaluable());
-    epjaAutoevaluacionesRepo.registrarIntento.mockResolvedValue({ id: 23, creadoEn: new Date(), certificado: null });
-  });
-
   test('aprueba exactamente con 9 respuestas correctas de 15', async () => {
     const resultado = await epjaAutoevaluacionesService.responder(4, 8, { respuestas: respuestas() });
 
@@ -29,7 +28,7 @@ describe('epjaAutoevaluacionesService', () => {
   });
 
   test('solicita emisión automática cuando el módulo así lo indica', async () => {
-    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValue(moduloEvaluable({ certificadoModo: 'automatico' }));
+    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValueOnce(moduloEvaluable({ certificadoModo: 'automatico' }));
 
     await epjaAutoevaluacionesService.responder(4, 8, { respuestas: respuestas() });
 
@@ -68,7 +67,7 @@ describe('epjaAutoevaluacionesService', () => {
     ['inactiva', moduloEvaluable({ activo: false }), 409],
     ['sin acceso al módulo', null, 404]
   ])('rechaza la autoevaluación %s sin guardar el intento', async (_caso, modulo, estado) => {
-    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValue(modulo);
+    epjaModulosRepo.obtenerParaEstudiante.mockResolvedValueOnce(modulo);
 
     await expect(epjaAutoevaluacionesService.responder(4, 8, { respuestas: respuestas() }))
       .rejects.toMatchObject({ estado });

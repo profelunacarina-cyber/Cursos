@@ -1,22 +1,16 @@
-import { jest } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
+import { crearRepoMock } from '../../test/mocks/repos.js';
 
-const epjaMateriasRepo = {
-  obtenerPorCodigo: jest.fn(),
-  crear: jest.fn(),
-  obtener: jest.fn(),
-  actualizar: jest.fn()
-};
+const epjaMateriasRepo = crearRepoMock(['obtenerPorCodigo', 'crear', 'obtener', 'actualizar']);
 
 jest.unstable_mockModule('../repositories/epja-materias.repo.js', () => ({ epjaMateriasRepo }));
 
 const { epjaMateriasService } = await import('./epja-materias.service.js');
 
 describe('epjaMateriasService y campos compartidos', () => {
-  beforeEach(() => jest.clearAllMocks());
-
   test('crea otra materia dentro de FO II con un código interno distinto', async () => {
-    epjaMateriasRepo.obtenerPorCodigo.mockResolvedValue(null);
-    epjaMateriasRepo.crear.mockImplementation(async materia => materia);
+    epjaMateriasRepo.obtenerPorCodigo.mockResolvedValueOnce(null);
+    epjaMateriasRepo.crear.mockImplementationOnce(async materia => materia);
 
     const materia = await epjaMateriasService.crear({
       campo: 'FO II',
@@ -32,7 +26,7 @@ describe('epjaMateriasService y campos compartidos', () => {
   });
 
   test('permite cambiar el campo visible sin alterar el código interno', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({
+    epjaMateriasRepo.obtener.mockResolvedValueOnce({
       id: 4,
       codigo: 'materia-interna',
       campo: 'foi',
@@ -42,7 +36,7 @@ describe('epjaMateriasService y campos compartidos', () => {
       orden: 4,
       activa: true
     });
-    epjaMateriasRepo.actualizar.mockImplementation(async (_id, materia) => materia);
+    epjaMateriasRepo.actualizar.mockImplementationOnce(async (_id, materia) => materia);
 
     const materia = await epjaMateriasService.actualizar(4, { campo: 'FO II', nombre: 'Materia' });
 

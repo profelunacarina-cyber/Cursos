@@ -241,9 +241,10 @@ describeNode22('run-test-suite.js', () => {
     const bin = tempDir('qa-bin-roto-');
     writeFileSync(join(bin, 'node-22'), '#!/bin/sh\nexit 0\n');
     chmodSync(join(bin, 'node-22'), 0o644);
-    const result = runSuite(root, ['frontend'], { node: otherNode, path: `${bin}:/usr/bin:/bin` });
+    const result = runSuite(root, ['frontend'], { node: otherNode, path: bin });
     expect(result.status).toBe(78);
     expect(result.stderr).toContain('[ENTORNO]');
+    expect(result.calls).toEqual([]);
   });
 });
 

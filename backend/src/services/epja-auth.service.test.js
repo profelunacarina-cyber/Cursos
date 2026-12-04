@@ -1,26 +1,21 @@
 import crypto from 'node:crypto';
-import { jest } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
+import { crearRepoMock } from '../../test/mocks/repos.js';
 import config from '../config/index.js';
 
-const epjaEstudiantesRepo = {
-  obtenerPorDni: jest.fn(),
-  actualizarPassword: jest.fn(),
-  obtener: jest.fn(),
-  obtenerPorEmail: jest.fn(),
-  actualizar: jest.fn()
-};
+const epjaEstudiantesRepo = crearRepoMock([
+  'obtenerPorDni', 'actualizarPassword', 'obtener', 'obtenerPorEmail', 'actualizar'
+]);
 
-const epjaPasswordResetsRepo = {
-  invalidarPendientes: jest.fn(),
-  crear: jest.fn(),
-  obtenerActivoPorEmail: jest.fn(),
-  registrarIntentoFallido: jest.fn(),
-  marcarVerificado: jest.fn(),
-  consumir: jest.fn()
-};
+const epjaPasswordResetsRepo = crearRepoMock([
+  'invalidarPendientes', 'crear', 'obtenerActivoPorEmail', 'registrarIntentoFallido', 'marcarVerificado', 'consumir'
+], {
+  crear: async () => ({ id: 99 }),
+  marcarVerificado: async () => true
+});
 
 const emailService = {
-  servicioConfigurado: jest.fn(),
+  servicioConfigurado: jest.fn(() => true),
   enviarCodigoRecuperacion: jest.fn()
 };
 
@@ -46,14 +41,8 @@ function hashSecreto(valor) {
 }
 
 describe('epjaAuthService.recuperarClave', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    emailService.servicioConfigurado.mockReturnValue(true);
-    epjaPasswordResetsRepo.crear.mockResolvedValue({ id: 99 });
-  });
-
   test('responde genérico si el correo no está registrado', async () => {
-    epjaEstudiantesRepo.obtenerPorEmail.mockResolvedValue(null);
+    epjaEstudiantesRepo.obtenerPorEmail.mockResolvedValueOnce(null);
 
     const resultado = await epjaAuthService.recuperarClave({
       email: 'alumna@example.com'
@@ -76,7 +65,7 @@ describe('epjaAuthService.recuperarClave', () => {
       email: 'alumna@example.com',
       activo: true
     };
-    epjaEstudiantesRepo.obtenerPorEmail.mockResolvedValue(estudiante);
+    epjaEstudiantesRepo.obtenerPorEmail.mockResolvedValueOnce(estudiante);
 
     await epjaAuthService.recuperarClave({ email: 'alumna@example.com' });
 
@@ -104,13 +93,8 @@ describe('epjaAuthService.recuperarClave', () => {
 });
 
 describe('epjaAuthService.verificarCodigoRecuperacion', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    epjaPasswordResetsRepo.marcarVerificado.mockResolvedValue(true);
-  });
-
   test('verifica el OTP y devuelve un token temporal', async () => {
-    epjaPasswordResetsRepo.obtenerActivoPorEmail.mockResolvedValue({
+    epjaPasswordResetsRepo.obtenerActivoPorEmail.mockResolvedValueOnce({
       id: 12,
       codigoHash: hashSecreto('123456'),
       intentos: 0,
@@ -131,7 +115,7 @@ describe('epjaAuthService.verificarCodigoRecuperacion', () => {
   });
 
   test('incrementa intentos si el OTP no coincide', async () => {
-    epjaPasswordResetsRepo.obtenerActivoPorEmail.mockResolvedValue({
+    epjaPasswordResetsRepo.obtenerActivoPorEmail.mockResolvedValueOnce({
       id: 12,
       codigoHash: hashSecreto('123456'),
       intentos: 0,
@@ -148,12 +132,8 @@ describe('epjaAuthService.verificarCodigoRecuperacion', () => {
 });
 
 describe('epjaAuthService.restablecerClave', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
   test('consume el token temporal y cambia la contraseña', async () => {
-    epjaPasswordResetsRepo.consumir.mockResolvedValue(true);
+    epjaPasswordResetsRepo.consumir.mockResolvedValueOnce(true);
 
     await expect(epjaAuthService.restablecerClave({
       resetToken: 'token-temporal',

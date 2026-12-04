@@ -1,4 +1,4 @@
-import { jest } from '@jest/globals';
+import { expect, jest, test } from '@jest/globals';
 import { validarCuerpo } from './validar.js';
 
 const validar = validarCuerpo({ respuestas: { requerido: true, tipo: 'lista' } });

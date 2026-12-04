@@ -1,19 +1,16 @@
-import { jest } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
+import { crearRepoMock } from '../../test/mocks/repos.js';
 
-const epjaArchivosRepo = {
-  crear: jest.fn(),
-  obtener: jest.fn()
-};
+const epjaArchivosRepo = crearRepoMock(['crear', 'obtener'], {
+  crear: async archivo => archivo
+});
 
 jest.unstable_mockModule('../repositories/epja-archivos.repo.js', () => ({ epjaArchivosRepo }));
 
 const { epjaArchivosService, MAX_ARCHIVO_BYTES } = await import('./epja-archivos.service.js');
 
 describe('epjaArchivosService', () => {
-  beforeEach(() => jest.clearAllMocks());
-
   test('guarda un archivo permitido y limpia su nombre', async () => {
-    epjaArchivosRepo.crear.mockImplementation(async archivo => archivo);
     const guardado = await epjaArchivosService.crear({
       nombre: encodeURIComponent('../Guía de trabajo.pdf'),
       tipoMime: 'application/pdf',
@@ -34,7 +31,6 @@ describe('epjaArchivosService', () => {
   });
 
   test('deduce el tipo para extensiones conocidas si el navegador no lo informa', async () => {
-    epjaArchivosRepo.crear.mockImplementation(async archivo => archivo);
     const guardado = await epjaArchivosService.crear({
       nombre: 'actividad.docx',
       tipoMime: 'application/octet-stream',

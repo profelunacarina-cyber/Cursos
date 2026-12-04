@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzas al toque — Gastos: ¿dónde se va la plata?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#2A2723;font-family:'Work Sans',system-ui,sans-serif;color:#F6F1E7;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.book{position:relative;width:var(--w);height:var(--h);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.page{position:absolute;inset:0}
+.page.hidden{visibility:hidden}
+.front{position:absolute;inset:0;overflow:hidden;border-radius:2px 10px 10px 2px;box-shadow:0 18px 50px rgba(0,0,0,.45);background:#F6F1E7}
+.front::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.06) 3%,rgba(0,0,0,0) 8%)}
+.inner{width:1080px;height:1920px;transform:scale(var(--s));transform-origin:top left}
+.fshade{position:absolute;inset:0;pointer-events:none;opacity:0}
+.flapwrap{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(-14px -10px 18px rgba(0,0,0,.5))}
+.flap{position:absolute;inset:0;clip-path:polygon(0 0,0 0,0 0);background:linear-gradient(135deg,#1E1C19 0%,#2A2723 55%,#3D3934 100%)}
+.bar{margin-top:18px;display:flex;align-items:center;gap:14px}
+.bar button{font:inherit;background:transparent;color:#F6F1E7;border:2px solid #DDE7DA;border-radius:999px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bar button:disabled{opacity:.3;cursor:default}
+.bar button:focus-visible{outline:3px solid #DEA23B;outline-offset:2px}
+.count{min-width:120px;text-align:center;font-size:15px;color:#DDE7DA}
+.hint{margin-top:10px;font-size:13px;color:#b9b3a8;text-align:center;padding:0 12px}
+</style>
+</head>
+<body>
+<div class="book" id="book">
+<section class="page" aria-label="Página Carátula"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Nueva serie</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">8 estados</p>
+</div>
+<div style="margin: 48px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 170px 64px 64px 64px; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 132px; line-height: 0.98; text-align: center; color: #F6F1E7">Finanzas al toque</h1>
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 46px; line-height: 1.15; text-align: center; color: #F6F1E7">Gastos: ¿dónde se va la plata?</p>
+</div>
+<div style="padding: 48px 96px 0 96px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0 0 8px 0; font-size: 38px; font-weight: 600; color: #DDE7DA">Cortitos, para leer al toque:</p>
+<div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">1</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">¿Fuga o falta?</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">2</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">Anotá un mes, sin juzgarte</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">3</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">Los gastos hormiga, sumados</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">4</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">Las suscripciones que no ves</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">5</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">Promos con fecha de vencimiento</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">6</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">Las cuotas que se apilan</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">7</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">¿Cuánto cuesta vivir? La canasta básica</span></div><div style="display: flex; align-items: baseline; gap: 28px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 14px"><span style="font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 42px; color: #DDE7DA; width: 44px; flex-shrink: 0">8</span><span style="font-size: 34px; line-height: 1.25; color: #F6F1E7">Comprar juntos sale menos</span></div>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 24px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 1"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">1 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">¿Fuga o falta?</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 26px"><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Fuga</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">Plata que se va en cosas que no usás o que no elegiste</p>
+</div><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Falta</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">Lo básico ya se come todo lo que entra</p>
+</div></div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">Si después de pagar lo básico no queda nada, no es que se te escapa la plata: no alcanza. Eso también depende de salarios y precios, no solo de cómo gastás.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 2"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">2 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">Anotá un mes, sin juzgarte</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 26px"><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Paso 1</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">Anotá todo lo que sale, aunque sea chico. Lo fiado, el día que lo llevás</p>
+</div><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Paso 2</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">A fin de mes, agrupalo: casa, comida, transporte, servicios, deudas</p>
+</div><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Paso 3</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">Recién ahí decidí qué se puede tocar</p>
+</div></div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">No hace falta una app: alcanza con un cuaderno o una nota en el celular. Primero mirar, después decidir.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 3"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">3 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">Los gastos hormiga, sumados</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 168px; line-height: 1; color: #DEA23B">$150.000</p>
+<p style="margin: 0; font-size: 30px; line-height: 1.3; font-weight: 500; color: #DDE7DA; font-variant-numeric: tabular-nums">$5.000 × 30 días = $150.000</p>
+<p style="margin: 0; font-size: 40px; line-height: 1.35; font-weight: 500; color: #DDE7DA">se van en un mes con unos $5.000 por día: un desayuno al paso, una gaseosa, una carga de datos.</p>
+</div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">No se trata de prohibirte nada, sino de saber cuánto suma. Después decidís vos.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 4"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">4 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">Las suscripciones que no ves</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 168px; line-height: 1; color: #DEA23B">$18.149</p>
+<p style="margin: 0; font-size: 30px; line-height: 1.3; font-weight: 500; color: #DDE7DA; font-variant-numeric: tabular-nums">$14.999 + 21% de IVA = $18.149</p>
+<p style="margin: 0; font-size: 40px; line-height: 1.35; font-weight: 500; color: #DDE7DA">cuesta por mes una plataforma que anuncia $14.999: el precio publicado no incluye el IVA.</p>
+</div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">Atenti: el gran negocio de las suscripciones es que la gente se olvida de darlas de baja. Revisá el resumen de la tarjeta: a veces se cobran dos veces, o sigue activa una que ya no usás.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 5"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">5 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">Promos con fecha de vencimiento</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 168px; line-height: 1; color: #DEA23B">+$35.000</p>
+<p style="margin: 0; font-size: 30px; line-height: 1.3; font-weight: 500; color: #DDE7DA; font-variant-numeric: tabular-nums">$106.000 − $71.000 = $35.000</p>
+<p style="margin: 0; font-size: 40px; line-height: 1.35; font-weight: 500; color: #DDE7DA">más por mes se paga cuando termina una promo del 33% en un plan de celular.</p>
+</div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">Nadie te avisa cuando vence una promo. Anotá la fecha y revisá el plan un mes antes: muchas veces alcanza con uno más chico.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 6"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">6 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">Las cuotas que se apilan</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 168px; line-height: 1; color: #DEA23B">$45.000</p>
+<p style="margin: 0; font-size: 30px; line-height: 1.3; font-weight: 500; color: #DDE7DA; font-variant-numeric: tabular-nums">15.000 + 12.000 + 8.000 + 10.000 = 45.000</p>
+<p style="margin: 0; font-size: 40px; line-height: 1.35; font-weight: 500; color: #DDE7DA">de tu próximo sueldo ya están comprometidos en cuatro compras en cuotas.</p>
+</div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">Cada cuota parece chica, pero lo que falta pagar ocupa el límite de la tarjeta hasta la última. Antes de sumar otra, sumá las que ya tenés.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 7"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">7 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">¿Cuánto cuesta vivir? La canasta básica</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 22px"><p style="margin: 0; font-size: 34px; line-height: 1.3; font-weight: 600; color: #DDE7DA">Una familia de 4 necesitó en octubre de 2026 $1.690.000 para no ser pobre:</p><div style="display: flex; height: 72px; border-radius: 14px; overflow: hidden; border: 3px solid #DDE7DA"><div style="width: 45%; background: #DEA23B; display: flex; align-items: center; justify-content: center; padding: 0 10px"><span style="font-size: 30px; font-weight: 600; color: #2A2723; white-space: nowrap">Comida 45%</span></div><div style="flex: 1; background: #DDE7DA; display: flex; align-items: center; justify-content: center; padding: 0 10px"><span style="font-size: 30px; font-weight: 600; color: #2A2723; white-space: nowrap">Todo lo demás 55%</span></div></div><div style="display: flex; align-items: baseline; gap: 20px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 16px"><span style="flex: 1; font-size: 34px; line-height: 1.3; color: #F6F1E7">Comida (canasta alimentaria)</span><span style="font-size: 36px; font-weight: 600; color: #F6F1E7; white-space: nowrap; font-variant-numeric: tabular-nums">$761.261</span></div><div style="display: flex; align-items: baseline; gap: 20px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 16px"><span style="flex: 1; font-size: 34px; line-height: 1.3; color: #F6F1E7">Todo lo demás: vivienda, luz, gas, transporte, ropa, salud, escuela</span><span style="font-size: 36px; font-weight: 600; color: #F6F1E7; white-space: nowrap; font-variant-numeric: tabular-nums">$928.739</span></div></div>
+<p style="margin: 0; font-size: 40px; line-height: 1.4; color: #F6F1E7">Es el número que usa el INDEC para medir la pobreza. Este dato es del Gran Buenos Aires: en la Patagonia, vivir cuesta más.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página 8"><div class="front"><div class="inner"><div style="width: 1080px; height: 1920px; box-sizing: border-box; background: #2A2723; color: #F6F1E7; font-family: 'Work Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 88px 96px 0 96px; display: flex; justify-content: space-between; align-items: center">
+<p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #DDE7DA">Finanzas al toque</p>
+<p style="margin: 0; font-size: 30px; font-weight: 600; color: #DDE7DA">8 / 8</p>
+</div>
+<div style="margin: 56px 96px 0 96px; background: #3A7680; border-radius: 444px 444px 40px 40px; padding: 210px 72px 76px 72px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 92px; line-height: 1.04; text-align: center; color: #F6F1E7">Comprar juntos sale menos</h1>
+</div>
+<div style="padding: 64px 96px 0 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 26px"><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Compras comunitarias</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">Se compra entre vecinas y vecinos, al por mayor, y se reparte</p>
+</div><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Cooperativas de consumo</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">Precios más justos, y quienes compran son dueños</p>
+</div><div style="display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(221,231,218,.28); padding-bottom: 26px">
+<p style="margin: 0; width: 330px; flex-shrink: 0; font-size: 36px; font-weight: 600; line-height: 1.25; color: #F6F1E7">Ferias</p>
+<p style="margin: 0; font-size: 36px; line-height: 1.3; color: #F6F1E7">De quien produce a quien consume</p>
+</div></div>
+<p style="margin: 0; font-size: 42px; line-height: 1.42; color: #F6F1E7">Bajar gastos no siempre es recortar: a veces es organizarse.</p>
+</div>
+<div style="margin-top: auto; background: #F6F1E7; height: 200px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="width: 104px; height: 104px; border-radius: 52px; border: 3px solid #BE5A3C; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 500; color: #2A2723">CL</span></div>
+<span style="font-size: 38px; font-weight: 600; color: #2A2723">profeluna.ar</span>
+</div>
+</div>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+<section class="page" aria-label="Página Contratapa"><div class="front"><div class="inner"><div style="width:1080px;height:1920px;box-sizing:border-box;background:#2A2723;color:#F6F1E7;font-family:'Work Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;padding:96px;text-align:center">
+<div style="width:220px;height:220px;border-radius:110px;border:5px solid #3A7680;display:flex;align-items:center;justify-content:center"><span style="font-family:'Fraunces',Georgia,serif;font-size:96px;font-weight:500">CL</span></div>
+<p style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:112px;line-height:1">Finanzas al toque</p>
+<p style="margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:48px;color:#DEA23B">Gastos: ¿dónde se va la plata?</p>
+<p style="margin:48px 0 0 0;font-size:44px;font-weight:600">profeluna.ar</p>
+</div></div><div class="fshade"></div></div><div class="flapwrap"><div class="flap"></div></div></section>
+</div>
+<div class="bar">
+<button id="prev" aria-label="Página anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<span class="count" id="count" aria-live="polite"></span>
+<button id="next" aria-label="Página siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="snd" aria-label="Silenciar sonido" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path id="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+</div>
+<p class="hint">Tomá la punta de abajo a la derecha y arrastrala, o tocá para pasar la hoja</p>
+<script>
+{
+const labels=['Carátula', '1', '2', '3', '4', '5', '6', '7', '8', 'Contratapa'];
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;let cur=0,mute=false,ctx=null,busy=false,anim=null,down=null,active=null,cc=0;
+const book=document.getElementById('book');
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TURN=reduce?1:4000;
+function size(){
+  const vh=window.innerHeight,vw=window.innerWidth;
+  let h=Math.min(vh-130,1920),w=h*9/16;
+  if(w>vw-24){w=vw-24;h=w*16/9;}
+  const r=document.documentElement.style;
+  r.setProperty('--w',w+'px');r.setProperty('--h',h+'px');r.setProperty('--s',(w/1080).toString());
+}
+const W=()=>book.clientWidth,H=()=>book.clientHeight;
+function clip(poly,n,d,keepLow){
+  const f=q=>q[0]*n[0]+q[1]*n[1]-d;const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length],fa=f(a),fb=f(b),ia=keepLow?fa<=0:fa>=0,ib=keepLow?fb<=0:fb>=0;
+    if(ia)out.push(a);
+    if(ia!==ib){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}
+  }
+  return out;
+}
+const toCss=pts=>pts.length<3?'polygon(0 0,0 0,0 0)':'polygon('+pts.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')+')';
+// u: 0 = hoja quieta, 1 = hoja pasada. El pliegue arranca en diagonal desde la punta
+// y se va enderezando a medida que la hoja avanza, como un papel de verdad.
+function setCurl(p,u){
+  const w=W(),h=H(),rect=[[0,0],[w,0],[w,h],[0,h]];
+  const f=p.querySelector('.front'),fl=p.querySelector('.flap'),sh=p.querySelector('.fshade');
+  if(u<=0.001){f.style.clipPath='';fl.style.clipPath='polygon(0 0,0 0,0 0)';sh.style.opacity=0;return;}
+  const ang=(48-36*Math.min(1,u*1.25))*Math.PI/180, n=[Math.cos(ang),Math.sin(ang)];
+  const dmax=n[0]*w+n[1]*h, d=dmax*(1-u)-8*u;
+  f.style.clipPath=toCss(clip(rect,n,d,true));
+  const cut=clip(rect,n,d,false).map(q=>{const s=2*(q[0]*n[0]+q[1]*n[1]-d);return [q[0]-s*n[0],q[1]-s*n[1]];});
+  fl.style.clipPath=toCss(cut);
+  const deg=90+ang*180/Math.PI, L=Math.abs(w*n[0])+Math.abs(h*n[1]), start=(w/2*n[0]+h/2*n[1])-L/2;
+  const pos=d-start, depth=Math.min(dmax-d, pos);
+  const far=Math.max(0,pos-depth);
+  fl.style.background='linear-gradient('+deg.toFixed(1)+'deg,#FBF7EF '+far.toFixed(1)+'px,#E9E1D1 '+((far+pos)/2).toFixed(1)+'px,#CBBFA8 '+(pos-6).toFixed(1)+'px,#A89C86 '+pos.toFixed(1)+'px)';
+  const k=Math.min(1,u*3);
+  sh.style.opacity=1;
+  sh.style.background='linear-gradient('+deg.toFixed(1)+'deg, transparent '+Math.max(0,pos-110*k).toFixed(1)+'px, rgba(0,0,0,'+(0.35*k).toFixed(3)+') '+pos.toFixed(1)+'px)';
+}
+const ease=x=>0.5-0.5*Math.cos(Math.PI*x);
+function tween(p,from,to,ms,done){
+  cancelAnimationFrame(anim);const t0=performance.now();
+  const step=now=>{const x=Math.min(1,(now-t0)/ms);cc=from+(to-from)*ease(x);setCurl(p,cc);if(x<1)anim=requestAnimationFrame(step);else if(done)done();};
+  anim=requestAnimationFrame(step);
+}
+function render(){
+  pages.forEach((p,i)=>{p.classList.toggle('hidden',i<cur);p.style.zIndex=N*2-i;setCurl(p,0);});
+  document.getElementById('count').textContent=(cur===0?'Carátula':cur===N-1?'Contratapa':'Placa '+labels[cur])+' · '+(cur+1)+' / '+N;
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===N-1;
+}
+function sound(){
+  if(mute)return;
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+    const sr=ctx.sampleRate,now=ctx.currentTime,d=0.55;
+    const n=Math.floor(sr*d),buf=ctx.createBuffer(1,n,sr),x=buf.getChannelData(0);
+    let m=0.6,target=0.6,step=Math.floor(sr/45);
+    for(let i=0;i<n;i++){if(i%step===0)target=0.35+Math.random()*0.65;m+=(target-m)*0.004;x[i]=(Math.random()*2-1)*m;}
+    const src=ctx.createBufferSource();src.buffer=buf;
+    const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;
+    const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=0.9;
+    bp.frequency.setValueAtTime(1700,now);bp.frequency.linearRampToValueAtTime(2700,now+0.2);bp.frequency.linearRampToValueAtTime(1800,now+d);
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,now);g.gain.exponentialRampToValueAtTime(0.16,now+0.12);g.gain.setValueAtTime(0.16,now+0.22);g.gain.exponentialRampToValueAtTime(0.0001,now+d);
+    src.connect(hp).connect(bp).connect(g).connect(ctx.destination);src.start(now);
+  }catch(e){}
+}
+function turnNext(){
+  if(cur>=N-1||busy){if(active&&!busy)tween(active,cc,0,600);return;}
+  busy=true;sound();const p=pages[cur];active=p;
+  tween(p,cc,1,TURN*(1-cc*0.6),()=>{cur++;active=null;cc=0;render();busy=false;});
+}
+function turnPrev(){
+  if(cur<=0||busy)return;
+  busy=true;sound();const p=pages[cur-1];
+  p.classList.remove('hidden');p.style.zIndex=N*3;setCurl(p,1);
+  tween(p,1,0,TURN,()=>{cur--;cc=0;render();busy=false;});
+}
+const next=()=>turnNext(),prev=()=>turnPrev();
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('snd').onclick=function(){mute=!mute;this.setAttribute('aria-pressed',String(mute));this.setAttribute('aria-label',mute?'Activar sonido':'Silenciar sonido');document.getElementById('w1').style.display=mute?'none':'';document.getElementById('w2').style.display=mute?'none':'';};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+book.addEventListener('pointerdown',e=>{
+  if(busy)return;const r=book.getBoundingClientRect();const right=(e.clientX-r.left)>r.width/2;
+  down={x:e.clientX,y:e.clientY,t:performance.now(),right,moved:0};
+  try{book.setPointerCapture(e.pointerId);}catch(_){}
+  if(right&&cur<N-1){active=pages[cur];tween(active,cc,0.07,320);}
+});
+book.addEventListener('pointermove',e=>{
+  if(!down||busy)return;
+  const dx=down.x-e.clientX,dy=down.y-e.clientY;down.moved=Math.max(down.moved,Math.hypot(dx,dy));
+  if(down.right&&active){cancelAnimationFrame(anim);cc=Math.max(0.04,Math.min(0.9,0.07+(Math.max(0,dx)+Math.max(0,dy)*0.6)/(W()*1.4)));setCurl(active,cc);}
+});
+book.addEventListener('pointerup',e=>{
+  if(!down)return;const tap=down.moved<10;
+  if(down.right){ if(tap||cc>0.35)turnNext(); else if(active){const p=active;tween(p,cc,0,700,()=>{active=null;});} }
+  else if(tap||(e.clientX-down.x)>W()*0.18)prev();
+  down=null;
+});
+book.addEventListener('pointercancel',()=>{if(down&&down.right&&active){const p=active;tween(p,cc,0,700,()=>{active=null;});}down=null;});
+window.addEventListener('resize',()=>{size();render();});size();render();
+}
+</script>
+</body>
+</html>

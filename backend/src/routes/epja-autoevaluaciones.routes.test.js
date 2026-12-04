@@ -1,12 +1,14 @@
-import { jest } from '@jest/globals';
+import { afterAll, beforeAll, expect, jest, test } from '@jest/globals';
 import { crearRepoMock } from '../../test/mocks/repos.js';
 import { estudiante, respuestas } from '../../test/fixtures/epja.js';
 import { iniciarHttp, tokenEstudiante } from '../../test/http.js';
 import config from '../config/index.js';
 
 const alumno = estudiante();
-const epjaEstudiantesRepo = crearRepoMock(['obtener']);
-const epjaAutoevaluacionesService = { responder: jest.fn() };
+const epjaEstudiantesRepo = crearRepoMock(['obtener'], { obtener: async () => alumno });
+const epjaAutoevaluacionesService = {
+  responder: jest.fn(async () => ({ aciertos: 9, aprobado: true }))
+};
 
 jest.unstable_mockModule('../repositories/epja-estudiantes.repo.js', () => ({ epjaEstudiantesRepo }));
 jest.unstable_mockModule('../services/epja-autoevaluaciones.service.js', () => ({ epjaAutoevaluacionesService }));
@@ -29,11 +31,6 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await http?.cerrar();
-});
-
-beforeEach(() => {
-  epjaEstudiantesRepo.obtener.mockResolvedValue(alumno);
-  epjaAutoevaluacionesService.responder.mockResolvedValue({ aciertos: 9, aprobado: true });
 });
 
 test.each([

@@ -1,13 +1,10 @@
-import { jest } from '@jest/globals';
+import { describe, expect, jest, test } from '@jest/globals';
+import { crearRepoMock } from '../../test/mocks/repos.js';
 
-const epjaMateriasRepo = {
-  obtener: jest.fn()
-};
-const epjaModulosRepo = {
-  crear: jest.fn(),
-  obtener: jest.fn(),
-  actualizar: jest.fn()
-};
+const epjaMateriasRepo = crearRepoMock(['obtener'], { obtener: async () => ({ id: 2 }) });
+const epjaModulosRepo = crearRepoMock(['crear', 'obtener', 'actualizar'], {
+  crear: async modulo => modulo
+});
 
 jest.unstable_mockModule('../repositories/epja-materias.repo.js', () => ({ epjaMateriasRepo }));
 jest.unstable_mockModule('../repositories/epja-modulos.repo.js', () => ({ epjaModulosRepo }));
@@ -15,11 +12,7 @@ jest.unstable_mockModule('../repositories/epja-modulos.repo.js', () => ({ epjaMo
 const { epjaModulosService } = await import('./epja-modulos.service.js');
 
 describe('epjaModulosService y contenido multimedia', () => {
-  beforeEach(() => jest.clearAllMocks());
-
   test('conserva videos de YouTube y enlaces a adjuntos al crear un módulo', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({ id: 2 });
-    epjaModulosRepo.crear.mockImplementation(async modulo => modulo);
     const youtube = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
     const archivo = '/api/epja/archivos/3f10a430-7b91-4ba7-8df4-3efcdac55a31';
 
@@ -33,8 +26,6 @@ describe('epjaModulosService y contenido multimedia', () => {
   });
 
   test('conserva color de texto y resaltado aplicados desde el editor', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({ id: 2 });
-    epjaModulosRepo.crear.mockImplementation(async modulo => modulo);
 
     const creado = await epjaModulosService.crear(2, {
       titulo: 'Clase con consignas',
@@ -47,8 +38,6 @@ describe('epjaModulosService y contenido multimedia', () => {
   });
 
   test('elimina otros estilos que no sean formatos seguros de texto', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({ id: 2 });
-    epjaModulosRepo.crear.mockImplementation(async modulo => modulo);
 
     const creado = await epjaModulosService.crear(2, {
       titulo: 'Clase segura',
@@ -62,8 +51,6 @@ describe('epjaModulosService y contenido multimedia', () => {
   });
 
   test('elimina la URL de iframes que no sean de YouTube', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({ id: 2 });
-    epjaModulosRepo.crear.mockImplementation(async modulo => modulo);
 
     const creado = await epjaModulosService.crear(2, {
       titulo: 'Contenido inseguro',
@@ -75,8 +62,6 @@ describe('epjaModulosService y contenido multimedia', () => {
   });
 
   test('conserva la tarjeta de preview de un archivo y elimina atributos inseguros', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({ id: 2 });
-    epjaModulosRepo.crear.mockImplementation(async modulo => modulo);
     const archivo = '/api/epja/archivos/3f10a430-7b91-4ba7-8df4-3efcdac55a31';
 
     const creado = await epjaModulosService.crear(2, {
@@ -93,8 +78,6 @@ describe('epjaModulosService y contenido multimedia', () => {
   });
 
   test('conserva posición y tamaño de una preview de YouTube', async () => {
-    epjaMateriasRepo.obtener.mockResolvedValue({ id: 2 });
-    epjaModulosRepo.crear.mockImplementation(async modulo => modulo);
     const youtube = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
 
     const creado = await epjaModulosService.crear(2, {
